@@ -1,214 +1,297 @@
-\# MNIST Classification and Clustering
+**MNIST Classification and Clustering**
 
+### A Comparative Study of Supervised Classification and Unsupervised Clustering Techniques
 
+An experimental study of machine learning approaches for handwritten digit recognition and unsupervised pattern discovery using the MNIST dataset.
 
-\## Project Overview
+---
 
+## Table of Contents
 
+- [Overview](#overview)
+- [Research Objectives](#research-objectives)
+- [Dataset](#dataset)
+- [Methodology](#methodology)
+- [Classification Results](#classification-results)
+- [Clustering Results](#clustering-results)
+- [Key Findings](#key-findings)
+- [Repository Structure](#repository-structure)
+- [Installation and Usage](#installation-and-usage)
+- [Reproducibility and Notes](#reproducibility-and-notes)
 
-This project presents a comparative study of supervised classification and unsupervised clustering techniques using the MNIST handwritten digit dataset.
+---
 
+## Overview
 
+Handwritten digit recognition is a fundamental problem in machine learning and computer vision. While supervised learning uses labelled examples to learn classification boundaries, unsupervised learning attempts to discover meaningful structures in data without using class labels during training.
 
-The objective is to investigate different machine learning algorithms, preprocessing techniques, and feature representations, and compare their performance in recognising and grouping handwritten digits.
+This project investigates both approaches through a comparative experimental study using handwritten digit images.
 
+The work explores a range of classification and clustering algorithms, alongside different preprocessing techniques, feature extraction methods, dimensionality reduction strategies, and model configurations.
 
+The main emphasis is on practical implementation, quantitative evaluation, visualisation, and interpretation of experimental results.
 
-\## Dataset
+## Research Objectives
 
+The project aims to:
 
+- Implement and compare different supervised classification algorithms.
+- Investigate preprocessing and feature extraction techniques for handwritten digit images.
+- Evaluate classification performance using accuracy and other classification metrics.
+- Apply unsupervised clustering algorithms without using digit labels during model fitting.
+- Compare clustering quality using internal and external evaluation measures.
+- Investigate the effects of feature representation and algorithm parameters on clustering performance.
+- Analyse the strengths, limitations, and differences between supervised and unsupervised approaches.
 
-\- 10,000 grayscale handwritten digit images
+## Dataset
 
-\- Image dimensions: 28 × 28 pixels
+The experiments use a dataset containing **10,000 grayscale handwritten digit images**, representing the ten classes from 0 to 9.
 
-\- 784 pixel features per image
+| Property             | Description                |
+| -------------------- | -------------------------- |
+| Number of images     | 10,000                     |
+| Image dimensions     | 28 × 28 pixels             |
+| Features per image   | 784                        |
+| Number of classes    | 10                         |
+| Pixel representation | Grayscale intensity values |
 
-\- 10 classes (digits 0–9)
+### Classification Data Split
 
+The classification experiments use stratified sampling with a fixed random seed of 42.
 
+| Subset     | Number of images |
+| ---------- | ---------------: |
+| Training   |            7,000 |
+| Validation |            1,000 |
+| Testing    |            2,000 |
+| **Total**  |       **10,000** |
 
-Classification data split:
+The test set is reserved for final evaluation. The classification results presented below are validation results.
 
-\- Training: 7,000 images
+### Dataset Note
 
-\- Validation: 1,000 images
+The experiments use the supplied 10,000-image `mnist_test.csv` file rather than the complete original MNIST training and testing partitions. This distinction is important when interpreting and comparing the results.
 
-\- Test: 2,000 images
+## Methodology
 
-\- Random seed: 42
+The study is divided into two main experimental components.
 
+### 1. Supervised Classification
 
+A variety of machine learning algorithms are investigated to recognise handwritten digits.
 
-\## Supervised Classification
+**Algorithms**
 
+- k-Nearest Neighbours (k-NN)
+- Softmax Regression
+- Gaussian Naive Bayes
+- Linear Discriminant Analysis (LDA)
+- Quadratic Discriminant Analysis (QDA)
+- Support Vector Machines (SVM)
+- Decision Trees
+- Random Forest
+- Gradient Boosting
+- Multilayer Perceptron (MLP)
+- Convolutional Neural Networks (CNN)
 
+**Preprocessing and feature extraction**
 
-Algorithms investigated:
+- Pixel intensity normalisation
+- Image deskewing and centring
+- Histogram of Oriented Gradients (HOG)
+- Principal Component Analysis (PCA)
+- Raw image representations for CNN experiments
 
+The experiments investigate how different feature representations and model architectures influence classification performance.
 
+### 2. Unsupervised Clustering
 
-\- k-Nearest Neighbours (k-NN)
+Clustering algorithms are investigated to discover groupings of handwritten digits without using the digit labels during model fitting.
 
-\- Softmax Regression
+**Algorithms**
 
-\- Gaussian Naive Bayes
+- K-Means
+- MiniBatch K-Means
+- Gaussian Mixture Models (GMM)
+- Agglomerative Clustering
+- Density-Based Spatial Clustering of Applications with Noise (DBSCAN)
 
-\- Linear and Quadratic Discriminant Analysis
+**Feature representations investigated**
 
-\- Support Vector Machines (SVM)
+- Raw pixel features
+- Normalised pixel features
+- PCA representations with different component counts
+- Autoencoder latent representations
+- HOG features
+- Combined and fused feature representations
 
-\- Decision Trees
+**Evaluation metrics**
 
-\- Random Forest
+External evaluation:
 
-\- Gradient Boosting
+- Adjusted Rand Index (ARI)
+- Normalised Mutual Information (NMI)
+- Purity
 
-\- Multilayer Perceptron (MLP)
+Internal evaluation:
 
-\- Convolutional Neural Networks (CNN)
+- Silhouette Coefficient
+- Davies–Bouldin Index
+- Calinski–Harabasz Index
 
+Digit labels are used only after clustering to evaluate and interpret the discovered groups, not to fit the clustering algorithms.
 
+## Classification Results
 
-Preprocessing and feature extraction techniques include deskewing, Histogram of Oriented Gradients (HOG), and Principal Component Analysis (PCA).
+### Selected Validation Performance
 
+| Classifier                      | Validation Accuracy |
+| ------------------------------- | ------------------: |
+| Multilayer Perceptron (MLP)     |          **98.80%** |
+| RBF Support Vector Machine      |              98.70% |
+| CNN Ensemble                    |              98.70% |
+| Softmax Regression              |              98.20% |
+| Quadratic Discriminant Analysis |              98.10% |
+| k-Nearest Neighbours            |              97.70% |
+| Gradient Boosting               |              97.60% |
+| Random Forest                   |              97.40% |
+| Linear Discriminant Analysis    |              97.00% |
+| Gaussian Naive Bayes            |              95.30% |
+| Nearest Centroid                |              94.10% |
+| Decision Tree                   |              91.60% |
 
+The MLP achieved the highest validation accuracy of **98.80%**, corresponding to 12 incorrectly classified images out of 1,000.
 
-\### Selected Validation Results
+The RBF SVM and CNN ensemble each achieved 98.70%. The small differences between the leading models should not be interpreted as conclusive evidence of superiority.
 
+## Clustering Results
 
+### Best Performing Configuration
 
-| Model | Validation Accuracy |
+The strongest clustering result was obtained using:
 
-|---|---:|
+- **Algorithm:** Agglomerative Clustering
+- **Linkage:** Ward
+- **Feature representation:** PCA-50
+- **Number of clusters:** 10
 
-| MLP | 98.80% |
+### Evaluation Results
 
-| RBF SVM | 98.70% |
+| Metric                              |    Result |
+| ----------------------------------- | --------: |
+| Adjusted Rand Index (ARI)           | **0.580** |
+| Normalised Mutual Information (NMI) | **0.693** |
+| Purity                              |     0.728 |
+| Silhouette Coefficient              |     0.056 |
+| Davies–Bouldin Index                |     2.802 |
+| Calinski–Harabasz Index             |   408.482 |
 
-| CNN Ensemble | 98.70% |
+### Comparison of Leading Clustering Approaches
 
+| Method and Representation   |       ARI |       NMI |
+| --------------------------- | --------: | --------: |
+| Agglomerative Ward + PCA-50 | **0.580** | **0.693** |
+| Agglomerative Ward + PCA-95 |     0.530 |     0.678 |
+| GMM Full + PCA-50           |     0.507 |     0.671 |
+| GMM Full + Autoencoder-32   |     0.452 |     0.583 |
+| K-Means + HOG               |     0.502 |     0.621 |
 
+The results demonstrate that feature representation and algorithm selection have a substantial influence on clustering quality.
 
-\## Unsupervised Clustering
+The relatively low silhouette score also highlights that recovering the original digit classes through unsupervised clustering remains challenging, even when external agreement measures are reasonably strong.
 
+## Key Findings
 
+1. **Strong supervised performance:** The investigated classifiers achieved high validation accuracy, with the MLP reaching 98.80%.
 
-Algorithms investigated:
+2. **Importance of feature engineering:** Deskewing, HOG, and PCA provided useful feature representations for classical classification algorithms.
 
+3. **Clustering is more challenging:** Unlike supervised classification, clustering must discover meaningful groupings without access to class labels during fitting.
 
+4. **PCA-50 performed effectively:** A 50-component PCA representation provided the strongest result for the investigated Agglomerative Clustering configuration.
 
-\- K-Means
+5. **Algorithm choice matters:** Ward linkage substantially outperformed the alternative Agglomerative Clustering linkage configurations in the reported experiments.
 
-\- MiniBatch K-Means
+6. **Evaluation requires multiple metrics:** External measures such as ARI and NMI, together with internal measures such as silhouette, provide complementary perspectives on clustering quality.
 
-\- Gaussian Mixture Models
-
-\- Agglomerative Clustering
-
-\- DBSCAN
-
-
-
-\### Best Clustering Result
-
-
-
-Agglomerative Clustering with Ward linkage using 50-component PCA features:
-
-
-
-| Metric | Result |
-
-|---|---:|
-
-| Adjusted Rand Index | 0.580 |
-
-| Normalised Mutual Information | 0.693 |
-
-| Silhouette Coefficient | 0.056 |
-
-
-
-\## Repository Structure
-
-
+## Repository Structure
 
 ```text
-
 mnist-classification-vs-clustering/
-
-├── data/
-
-├── demo/
-
-├── export/
-
-├── figures/
-
+│
+├── data/                  # Dataset-related resources
+│
+├── demo/                  # Demonstration materials
+│
+├── export/                # Exported results and files
+│
+├── figures/               # Experimental plots and visualisations
+│
 ├── notebooks/
-
-├── report/
-
+│   └── MNIST_Classification_Clustering.ipynb
+│
+├── report/                # Technical report
+│
 ├── src/
-
-│   ├── classification/
-
-│   └── clustering/
-
+│   ├── classification/    # Classification implementation
+│   └── clustering/        # Clustering implementation
+│
 ├── .gitignore
-
 ├── README.md
-
 └── requirements.txt
-
 ```
 
+## Installation and Usage
 
+### Prerequisites
 
-\## Installation
+- Python 3
+- pip
+- Jupyter Notebook or JupyterLab
 
-
-
-Install the required packages:
-
-
+### 1. Clone the repository
 
 ```bash
-
-pip install -r requirements.txt
-
+git clone https://github.com/shehanharshanakk/mnist-classification-vs-clustering.git
+cd mnist-classification-vs-clustering
 ```
 
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Open the notebook
+
+```bash
+jupyter notebook
+```
+
+Open:
+
+`notebooks/MNIST_Classification_Clustering.ipynb`
+
+The notebook contains the main experimental workflow.
+
+## Reproducibility and Notes
+
+- A fixed random seed of 42 is used for the classification data split.
+- The classification test set is reserved for final evaluation.
+- Clustering algorithms are fitted without using digit labels.
+- Labels are used after clustering for external evaluation and interpretation.
+- Clustering experiments use a fixed dataset subset to manage computational requirements.
+- Results may vary with random initialisation, preprocessing choices, feature representations, and algorithm parameters.
+- The dataset and trained model files are excluded from the repository.
+
+---
+
+## Authors
+
+Harshana KKS, Sandiv AADS, Dilhara MMA, Weeraman AAS, Abeyarathne PRSCK
 
 
-\## Running the Experiments
 
+## Acknowledgements
 
-
-The main experimental workflow is documented in:
-
-
-
-`notebooks/MNIST\_Classification\_Clustering.ipynb`
-
-
-
-\## Notes
-
-
-
-\- The dataset itself is not included in this repository.
-
-\- Classification results shown above are validation results, not final test-set results.
-
-\- Clustering labels are used for evaluation and interpretation, not for fitting the clustering algorithms.
-
-
-
-\## Authors
-
-
-
-\[Add author names and affiliations here.]
-
+This project was conducted as part of the **EE5130: Artificial Intelligence and Machine Learning** mini project
