@@ -1,4 +1,4 @@
-**MNIST Classification and Clustering**
+# MNIST Classification and Clustering
 
 ### A Comparative Study of Supervised Classification and Unsupervised Clustering Techniques
 
