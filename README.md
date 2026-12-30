@@ -14,10 +14,14 @@ An experimental study of machine learning approaches for handwritten digit recog
 - [Methodology](#methodology)
 - [Classification Results](#classification-results)
 - [Clustering Results](#clustering-results)
+- [Visualisations](#visualisations)
 - [Key Findings](#key-findings)
 - [Repository Structure](#repository-structure)
+- [Technical Report](#technical-report)
 - [Installation and Usage](#installation-and-usage)
 - [Reproducibility and Notes](#reproducibility-and-notes)
+- [Authors](#authors)
+- [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -47,30 +51,32 @@ The project aims to:
 
 The experiments use a dataset containing **10,000 grayscale handwritten digit images**, representing the ten classes from 0 to 9.
 
-| Property             | Description                |
-| -------------------- | -------------------------- |
-| Number of images     | 10,000                     |
-| Image dimensions     | 28 × 28 pixels             |
-| Features per image   | 784                        |
-| Number of classes    | 10                         |
+| Property | Description |
+|---|---|
+| Number of images | 10,000 |
+| Image dimensions | 28 × 28 pixels |
+| Features per image | 784 |
+| Number of classes | 10 |
 | Pixel representation | Grayscale intensity values |
 
 ### Classification Data Split
 
 The classification experiments use stratified sampling with a fixed random seed of 42.
 
-| Subset     | Number of images |
-| ---------- | ---------------: |
-| Training   |            7,000 |
-| Validation |            1,000 |
-| Testing    |            2,000 |
-| **Total**  |       **10,000** |
+| Subset | Number of images |
+|---|---:|
+| Training | 7,000 |
+| Validation | 1,000 |
+| Testing | 2,000 |
+| **Total** | **10,000** |
 
-The test set is reserved for final evaluation. The classification results presented below are validation results.
+The test set is reserved for final evaluation. The classification results presented in this README are validation results.
 
 ### Dataset Note
 
-The experiments use the supplied 10,000-image `mnist_test.csv` file rather than the complete original MNIST training and testing partitions. This distinction is important when interpreting and comparing the results.
+The experiments use the supplied `mnist_test.csv` file rather than the complete original MNIST training and testing partitions. This distinction is important when interpreting and comparing the results.
+
+The dataset is not included in this repository.
 
 ## Methodology
 
@@ -93,6 +99,7 @@ A variety of machine learning algorithms are investigated to recognise handwritt
 - Gradient Boosting
 - Multilayer Perceptron (MLP)
 - Convolutional Neural Networks (CNN)
+- Nearest Centroid
 
 **Preprocessing and feature extraction**
 
@@ -106,7 +113,7 @@ The experiments investigate how different feature representations and model arch
 
 ### 2. Unsupervised Clustering
 
-Clustering algorithms are investigated to discover groupings of handwritten digits without using the digit labels during model fitting.
+Clustering algorithms are investigated to discover groupings of handwritten digits without using digit labels during model fitting.
 
 **Algorithms**
 
@@ -145,20 +152,20 @@ Digit labels are used only after clustering to evaluate and interpret the discov
 
 ### Selected Validation Performance
 
-| Classifier                      | Validation Accuracy |
-| ------------------------------- | ------------------: |
-| Multilayer Perceptron (MLP)     |          **98.80%** |
-| RBF Support Vector Machine      |              98.70% |
-| CNN Ensemble                    |              98.70% |
-| Softmax Regression              |              98.20% |
-| Quadratic Discriminant Analysis |              98.10% |
-| k-Nearest Neighbours            |              97.70% |
-| Gradient Boosting               |              97.60% |
-| Random Forest                   |              97.40% |
-| Linear Discriminant Analysis    |              97.00% |
-| Gaussian Naive Bayes            |              95.30% |
-| Nearest Centroid                |              94.10% |
-| Decision Tree                   |              91.60% |
+| Classifier | Validation Accuracy |
+|---|---:|
+| Multilayer Perceptron (MLP) | **98.80%** |
+| RBF Support Vector Machine | 98.70% |
+| CNN Ensemble | 98.70% |
+| Softmax Regression | 98.20% |
+| Quadratic Discriminant Analysis | 98.10% |
+| k-Nearest Neighbours | 97.70% |
+| Gradient Boosting | 97.60% |
+| Random Forest | 97.40% |
+| Linear Discriminant Analysis | 97.00% |
+| Gaussian Naive Bayes | 95.30% |
+| Nearest Centroid | 94.10% |
+| Decision Tree | 91.60% |
 
 The MLP achieved the highest validation accuracy of **98.80%**, corresponding to 12 incorrectly classified images out of 1,000.
 
@@ -177,28 +184,56 @@ The strongest clustering result was obtained using:
 
 ### Evaluation Results
 
-| Metric                              |    Result |
-| ----------------------------------- | --------: |
-| Adjusted Rand Index (ARI)           | **0.580** |
+| Metric | Result |
+|---|---:|
+| Adjusted Rand Index (ARI) | **0.580** |
 | Normalised Mutual Information (NMI) | **0.693** |
-| Purity                              |     0.728 |
-| Silhouette Coefficient              |     0.056 |
-| Davies–Bouldin Index                |     2.802 |
-| Calinski–Harabasz Index             |   408.482 |
+| Purity | 0.728 |
+| Silhouette Coefficient | 0.056 |
+| Davies–Bouldin Index | 2.802 |
+| Calinski–Harabasz Index | 408.482 |
 
 ### Comparison of Leading Clustering Approaches
 
-| Method and Representation   |       ARI |       NMI |
-| --------------------------- | --------: | --------: |
+| Method and Representation | ARI | NMI |
+|---|---:|---:|
 | Agglomerative Ward + PCA-50 | **0.580** | **0.693** |
-| Agglomerative Ward + PCA-95 |     0.530 |     0.678 |
-| GMM Full + PCA-50           |     0.507 |     0.671 |
-| GMM Full + Autoencoder-32   |     0.452 |     0.583 |
-| K-Means + HOG               |     0.502 |     0.621 |
+| Agglomerative Ward + PCA-95 | 0.530 | 0.678 |
+| GMM Full + PCA-50 | 0.507 | 0.671 |
+| GMM Full + Autoencoder-32 | 0.452 | 0.583 |
+| K-Means + HOG | 0.502 | 0.621 |
 
 The results demonstrate that feature representation and algorithm selection have a substantial influence on clustering quality.
 
 The relatively low silhouette score also highlights that recovering the original digit classes through unsupervised clustering remains challenging, even when external agreement measures are reasonably strong.
+
+## Visualisations
+
+The repository contains **82 experimental visualisations**, covering classification and clustering experiments.
+
+### Classification
+
+The classification visualisations include confusion matrices, model comparisons, feature extraction, PCA, model behaviour, and error analysis.
+
+![MLP Classification Results](figures/classification/mlp_results.png)
+
+![SVM Classification Results](figures/classification/svm_final_analysis.png)
+
+![k-NN Confusion Matrix](figures/classification/knn_confusion.png)
+
+[View all classification visualisations](figures/classification/)
+
+### Clustering
+
+The clustering visualisations cover preprocessing, feature representations, dimensionality reduction, cluster evaluation, and grouping analysis.
+
+![Clustering PCA Visualisation](figures/clustering/fig_pca2d.png)
+
+![Clustering Contingency Matrix](figures/clustering/fig_contingency.png)
+
+![Clustering Representatives](figures/clustering/fig_representatives.png)
+
+[View all clustering visualisations](figures/clustering/)
 
 ## Key Findings
 
@@ -219,22 +254,26 @@ The relatively low silhouette score also highlights that recovering the original
 ```text
 mnist-classification-vs-clustering/
 │
-├── data/                  # Dataset-related resources
+├── data/                         # Dataset-related resources (not included)
 │
-├── demo/                  # Demonstration materials
-│
-├── export/                # Exported results and files
-│
-├── figures/               # Experimental plots and visualisations
+├── figures/
+│   ├── classification/           # Classification visualisations
+│   └── clustering/               # Clustering visualisations
 │
 ├── notebooks/
-│   └── MNIST_Classification_Clustering.ipynb
+│   ├── MNIST_Classification_Clustering.ipynb
+│   ├── MNIST_Classification.ipynb
+│   └── MNIST_Clustering.ipynb
 │
-├── report/                # Technical report
+├── report/
+│   └── MNIST_Classification_and_Clustering_Report.pdf
 │
 ├── src/
-│   ├── classification/    # Classification implementation
-│   └── clustering/        # Clustering implementation
+│   ├── classification/
+│   └── clustering/
+│
+├── demo/
+├── export/
 │
 ├── .gitignore
 ├── README.md
@@ -243,9 +282,9 @@ mnist-classification-vs-clustering/
 
 ## Technical Report
 
-The complete technical report presents the methodology, implementation, experimental results, visualisations, and conclusions.
+The complete technical report presents the methodology, implementation, experimental results, visualisations, analysis, and conclusions.
 
-📄 [View the Technical Report](report/MNIST_Classification_and_Clustering_Report.pdf)
+📄 **[View the Technical Report (PDF)](report/MNIST_Classification_and_Clustering_Report.pdf)**
 
 ## Installation and Usage
 
@@ -259,6 +298,7 @@ The complete technical report presents the methodology, implementation, experime
 
 ```bash
 git clone https://github.com/shehanharshanakk/mnist-classification-vs-clustering.git
+
 cd mnist-classification-vs-clustering
 ```
 
@@ -268,17 +308,27 @@ cd mnist-classification-vs-clustering
 pip install -r requirements.txt
 ```
 
-### 3. Open the notebook
+### 3. Prepare the dataset
+
+Obtain the supplied `mnist_test.csv` dataset and place it in the appropriate local data directory expected by the notebooks.
+
+The dataset is excluded from the GitHub repository.
+
+### 4. Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open:
+### 5. Select an experiment
 
-`notebooks/MNIST_Classification_Clustering.ipynb`
+The repository provides three notebooks:
 
-The notebook contains the main experimental workflow.
+- `MNIST_Classification.ipynb` — supervised classification experiments.
+- `MNIST_Clustering.ipynb` — unsupervised clustering experiments.
+- `MNIST_Classification_Clustering.ipynb` — combined experimental workflow.
+
+Open the notebook corresponding to the experiment you want to explore.
 
 ## Reproducibility and Notes
 
@@ -289,6 +339,7 @@ The notebook contains the main experimental workflow.
 - Clustering experiments use a fixed dataset subset to manage computational requirements.
 - Results may vary with random initialisation, preprocessing choices, feature representations, and algorithm parameters.
 - The dataset and trained model files are excluded from the repository.
+- The reported classification accuracies are validation results, not final test-set results.
 
 ---
 
@@ -296,8 +347,6 @@ The notebook contains the main experimental workflow.
 
 Harshana KKS, Sandiv AADS, Dilhara MMA, Weeraman AAS, Abeyarathne PRSCK
 
-
-
 ## Acknowledgements
 
-This project was conducted as part of the **EE5130: Artificial Intelligence and Machine Learning** mini project
+This project was conducted as part of the **EE5130: Artificial Intelligence and Machine Learning** mini project.
