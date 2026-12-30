@@ -1,0 +1,23 @@
+[
+  {
+    "name": "k-NN",
+    "kind": "sklearn",
+    "artifact": "knn.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "QDA",
+    "kind": "sklearn",
+    "artifact": "qda.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "CNN",
+    "kind": "keras",
+    "artifact": "cnn.keras",
+    "input_contract": "mnist28-white-ink-float01-v1",
+    "layout": "nhwc",
+    "classes": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "output": "softmax"
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "name": "k-NN",
+    "kind": "sklearn",
+    "artifact": "knn.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "SVM (RBF, raw pixels)",
+    "kind": "sklearn",
+    "artifact": "svm_raw.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "SVM (RBF, Deskew + HOG + PCA)",
+    "kind": "advanced_svm",
+    "artifact": "svm_advanced.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "Random Forest",
+    "kind": "random_forest",
+    "artifact": "random_forest.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "QDA",
+    "kind": "qda",
+    "artifact": "qda_model.npz",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "Softmax Regression",
+    "kind": "softmax",
+    "artifact": "softmax_model.npz",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "MLP (NumPy)",
+    "kind": "mlp_numpy",
+    "artifact": "mlp_numpy/model.npz",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "LDA",
+    "kind": "lda",
+    "artifact": "lda/model.npz",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "Gaussian Naive Bayes",
+    "kind": "gaussian_naive_bayes",
+    "artifact": "gaussian_naive_bayes/model.npz",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "Nearest Centroid",
+    "kind": "nearest_centroid",
+    "artifact": "nearest_centroid/model.npz",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "Decision Tree",
+    "kind": "decision_tree",
+    "artifact": "decision_tree/model.npz",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "k-NN (HOG + PCA)",
+    "kind": "knn_hog_pca",
+    "artifact": "knn_hog_pca/model.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "Histogram Gradient Boosting",
+    "kind": "gradient_boosting",
+    "artifact": "gradient_boosting/model.joblib",
+    "input_contract": "mnist28-white-ink-float01-v1"
+  },
+  {
+    "name": "CNN Ensemble",
+    "kind": "cnn_ensemble",
+    "artifacts": [
+      "cnn_ensemble/cnn_seed42.keras",
+      "cnn_ensemble/cnn_seed43.keras",
+      "cnn_ensemble/cnn_seed44.keras"
+    ],
+    "classes": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "input_contract": "mnist28-white-ink-float01-v1"
+  }
+]

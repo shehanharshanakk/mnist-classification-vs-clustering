@@ -1,0 +1,27 @@
+.feature-explorer { margin-top: 1rem; padding: .8rem 1rem; background: #fff; }
+.feature-explorer > summary { font: 600 1.1rem var(--serif); color: var(--teal-ink); }
+.feature-explorer h4 { margin-top: .85rem; }
+.feature-explorer p { padding: .5rem 0; color: var(--muted); }
+.trace-images, .trace-hog { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: .8rem; margin-top: 1rem; }
+.trace-hog { grid-template-columns: 145px 145px 1fr; align-items: center; border-block: 1px solid var(--line); padding-block: .8rem; }
+.feature-explorer figure { text-align: center; margin: 0; font-size: .83rem; }
+.feature-explorer figure :is(img,svg) { display: block; margin: 0 auto .4rem; width: 100%; max-width: 145px; aspect-ratio: 1; object-fit: contain; border-radius: .6rem; background: #08172b; image-rendering: pixelated; }
+.trace-images figure:first-child img { background: white; }
+.trace-flow { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin-top: .7rem; }
+.trace-flow li { background: #def6ef; padding: .35rem .5rem; color: var(--teal-ink); border-radius: .45rem; font-size: .82rem; }
+.trace-flow li + li::before { content: '→ '; }
+.feature-explorer select { width: auto; margin-left: .45rem; }
+.trace-vectors { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,26rem),1fr)); gap: .85rem; }
+.trace-vector { border: 1px solid var(--line); border-radius: .8rem; padding: .75rem; min-width: 0; }
+.trace-vector h4 { margin: 0; }
+.trace-vector svg { width: 100%; height: auto; max-height: 260px; display: block; cursor: crosshair; }
+.trace-vector label { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .85rem; margin-top: .7rem; }
+.trace-vector input { flex: 1; min-width: 6rem; accent-color: var(--teal); }
+.trace-vector output { font-family: monospace; font-size: .87rem; }
+.trace-vector ol { display: grid; grid-template-columns: repeat(auto-fit,minmax(7rem,1fr)); list-style-position: inside; padding: 0; font: .8rem/1.8 monospace; list-style-type: decimal; }
+.trace-vector li::marker { color: var(--teal-ink); }
+@media (max-width: 620px) {
+  .trace-hog { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .trace-hog p { grid-column: 1 / -1; }
+}
+
