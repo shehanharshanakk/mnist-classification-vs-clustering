@@ -241,6 +241,12 @@ mnist-classification-vs-clustering/
 └── requirements.txt
 ```
 
+## Technical Report
+
+The complete technical report presents the methodology, implementation, experimental results, visualisations, and conclusions.
+
+📄 [View the Technical Report](report/MNIST_Classification_and_Clustering_Report.pdf)
+
 ## Installation and Usage
 
 ### Prerequisites
